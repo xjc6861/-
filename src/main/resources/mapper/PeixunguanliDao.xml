@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.PeixunguanliDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.PeixunguanliEntity" id="peixunguanliMap">
+        <result property="peixunxiangmu" column="peixunxiangmu"/>
+        <result property="peixunneirong" column="peixunneirong"/>
+        <result property="bumen" column="bumen"/>
+        <result property="peixunrenyuan" column="peixunrenyuan"/>
+        <result property="peixunshijian" column="peixunshijian"/>
+        <result property="fabushijian" column="fabushijian"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.PeixunguanliVO" >
+		SELECT * FROM peixunguanli  peixunguanli         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.PeixunguanliVO" >
+		SELECT  peixunguanli.* FROM peixunguanli  peixunguanli 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.PeixunguanliView" >
+
+		SELECT  peixunguanli.* FROM peixunguanli  peixunguanli 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.PeixunguanliView" >
+		SELECT * FROM peixunguanli  peixunguanli <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
